@@ -31,17 +31,18 @@ APP_STORE_URL = f"https://apps.apple.com/app/id{APP_STORE_ID}" if APP_STORE_ID e
 
 SITE = "https://emanuele.click"
 BASE = "/spacekeep/"
-UPDATED = PUBLISHED
+UPDATED = "2026-12-22"
 SUPPORT = "support@emanuele.click"
 TWITTER = "@emanuele_click"
 OG_IMAGE = f"{SITE}{BASE}assets/og.jpg"
-OG_ALT = "SpaceKeep: Free up space. Keep every memory. App screenshots of swipe review and video compression on a violet background."
+OG_ALT = "A wall of photos above the words: Free up space. Keep every photo. SpaceKeep for iPhone."
 BADGE = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Download_on_the_App_Store_Badge.svg/500px-Download_on_the_App_Store_Badge.svg.png"
 AUTHOR = {"@type": "Person", "name": "Emanuele", "url": f"{SITE}/"}
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "spacekeep"
 BY_SLUG = {a["slug"]: a for a in ARTICLES}
+SCREENS = ("01-hero", "02-shrink", "03-clean", "04-swipe", "05-keeper", "06-yoursay", "07-private")
 
 e = html.escape
 
@@ -64,11 +65,8 @@ def strip_tags(s: str) -> str:
 # Small pieces
 # ---------------------------------------------------------------------------
 ICON = {
-    "check": '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>',
-    "phone": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>',
-    "lock": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>',
-    "infinity": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12c-2-2.7-3.6-4-5.4-4a4 4 0 0 0 0 8c1.8 0 3.4-1.3 5.4-4zm0 0c2 2.7 3.6 4 5.4 4a4 4 0 0 0 0-8c-1.8 0-3.4 1.3-5.4 4z"/></svg>',
     "apple": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 6.9 1.2 9.2.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.6zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>',
+    "lr": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.6 7.2 3 12l4.6 4.8M16.4 7.2 21 12l-4.6 4.8M3.4 12h17.2"/></svg>',
 }
 
 
@@ -79,13 +77,13 @@ def store_cta(where: str = "") -> str:
         return (f'<a class="store-badge" href="{APP_STORE_URL}"><img src="{BADGE}" alt="Download SpaceKeep on the App Store" '
                 f'width="144" height="48"{lazy}></a>')
     # PLACEHOLDER: no App Store link yet (see APP_STORE_ID above).
-    return f'<span class="button{" light" if where == "light" else ""}" data-placeholder="app-store">{ICON["apple"]}Coming soon to the App Store</span>'
+    return f'<span class="button" data-placeholder="app-store">{ICON["apple"]}Coming soon to the App Store</span>'
 
 
 def nav_cta() -> str:
     if APP_STORE_URL:
         return f'<a class="button small" href="{APP_STORE_URL}">Get the app</a>'
-    return f'<a class="button small" href="{BASE}#download">Get the app</a>'
+    return '<span class="button small">Coming soon</span>'
 
 
 def picture(name: str, alt: str, sizes: str, eager: bool = False, cls: str = "") -> str:
@@ -123,7 +121,7 @@ def head(*, title, description, path, og_type="website", og_title=None, extra=""
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffd51e">
 <meta name="author" content="Emanuele">
 {banner}<link rel="canonical" href="{url}">
 <link rel="icon" type="image/png" sizes="32x32" href="{BASE}assets/favicon-32.png">
@@ -153,9 +151,8 @@ def head(*, title, description, path, og_type="website", og_title=None, extra=""
 
 
 def header(landing: bool = False) -> str:
-    links = ('<a class="hide-sm" href="#features">Features</a><a class="hide-sm" href="#questions">Questions</a>' if landing
-             else "")
-    return f"""<header class="site-header">
+    links = "" if landing else f'<a class="hide-sm" href="{BASE}support/">Support</a>'
+    return f"""<header class="site-header{" top-sun" if landing else ""}">
 <a class="skip" href="#main">Skip to content</a>
 <nav class="wrap" aria-label="Main">
 <a class="brand" href="{BASE}"><img src="{BASE}assets/icon-64.png" width="28" height="28" alt="">SpaceKeep</a>
@@ -172,6 +169,8 @@ FOOTER = f"""<footer class="site-footer">
 <div class="footer-links">
 <a href="{BASE}">SpaceKeep</a>
 <a href="{BASE}blog/">Guides</a>
+<a href="{BASE}support/">Support</a>
+<a href="{BASE}privacy/">Privacy</a>
 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a>
 <a href="mailto:{SUPPORT}?subject=SpaceKeep">Contact</a>
 <a href="https://x.com/emanuele_click">Follow</a>
@@ -198,182 +197,111 @@ def details(faq) -> str:
 # Landing page
 # ---------------------------------------------------------------------------
 LANDING_FAQ = [
-    ("What does SpaceKeep do?", "It helps you free up iPhone storage from your photo library. Swipe through your photos day by day to keep or delete them, compress large videos into smaller copies, convert large photos to HEIC, keep the best shot from sets of similar photos, and clear duplicates, screenshots and screen recordings."),
-    ("Will I lose photos or videos?", "Not unless you choose to. Nothing is deleted until you confirm on a review screen, and deleted items go to Recently Deleted in Photos, where they stay for 30 days. Compressed copies are checked before they’re saved, and you decide when the originals go."),
-    ("Are my photos uploaded?", "No. SpaceKeep analyses your library on your iPhone. Your photos and videos are never uploaded."),
-    ("How much does it cost?", "SpaceKeep is a free download, and the free version includes 3 compressions. SpaceKeep Pro is a one-time purchase that unlocks unlimited compression and works with Family Sharing. There’s no subscription and no ads."),
-    ("Does compression keep HDR, the date and the location?", "Yes. Videos are re-encoded with HEVC at High, Balanced or Compact quality. HDR and Dolby Vision are preserved, all audio tracks are passed through, and each copy keeps the original’s date, location, favourite flag and albums."),
-    ("How does it pick the best photo?", "SpaceKeep uses Apple’s Vision framework to find sets of near-identical photos, then keeps the sharpest one at full quality. You can pick a different one before anything is removed."),
-    ("Does it work with iCloud Photos?", "Yes. SpaceKeep works on your Photos library, so the changes you confirm sync like any change you make in Photos."),
-    ("Which iPhones does it work on?", "Any iPhone running iOS 26 or later."),
+    ("Will I lose photos or videos?", "Not unless you choose to. You see everything before it goes and can take any photo back with a tap. Deleted items then stay in Recently Deleted in Photos for up to 30 days."),
+    ("Are my photos uploaded?", "No. SpaceKeep works on your iPhone and has no account and no server. <a href=\"/spacekeep/privacy/\">Privacy policy</a>."),
+    ("How much smaller do files get?", "It depends on the photo or video. You see each before and after first, and files that wouldn’t get smaller are left alone."),
+    ("Do smaller copies keep the date and place?", "Yes. Each copy keeps the original’s date, place, favourite and albums, and HDR stays HDR."),
+    ("Does it work with iCloud Photos?", "Yes. Changes you confirm sync like any change in Photos, so something you delete here is also deleted from iCloud Photos and your other devices."),
+    ("Which devices does it work on?", "iPhone and iPad with iOS 26 or iPadOS 26, or later."),
 ]
 
 
+def art(name: str, w: int, h: int, alt: str, cls: str = "pic") -> str:
+    return f'<img class="{cls}" src="{BASE}assets/art/{name}.webp" width="{w}" height="{h}" alt="{e(alt)}" loading="lazy" decoding="async">'
+
+
 def landing() -> str:
-    title = "SpaceKeep: Free Up iPhone Storage Without Losing a Memory"
-    desc = ("iPhone storage cleaner that keeps your memories: swipe to clean up, compress videos with HDR, date and "
-            "location kept, keep the best shot. On device. Pay once.")
+    title = "SpaceKeep: Free Up iPhone Storage, Keep Every Photo"
+    desc = ("Free up iPhone storage without losing photos. Shrink photos and videos, clear the junk, "
+            "swipe through the rest. Everything stays on your iPhone.")
     app_ld = {
         "@context": "https://schema.org", "@type": "MobileApplication",
         "name": "SpaceKeep", "operatingSystem": "iOS 26.0 or later",
         "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Storage cleaner",
         "url": SITE + BASE,
-        "description": "Free up iPhone storage without losing a memory. Swipe to keep or delete, compress videos with HEVC while keeping HDR, date, location and albums, keep the best shot from similar photos, and review everything before it’s deleted. Analysed on device.",
+        "description": "Free up iPhone storage and keep every photo. Shrink photos and videos, clear near-identical shots, screenshots, screen recordings and blurry photos, and swipe to keep or delete. Everything happens on your iPhone.",
         "image": f"{SITE}{BASE}assets/icon-180.png",
-        "screenshot": [f"{SITE}{BASE}assets/screens/{n}-720.webp" for n in ("01-hero", "02-swipe", "03-shrink", "04-best-shot", "05-review", "06-private")],
+        "screenshot": [f"{SITE}{BASE}assets/screens/{n}-720.webp" for n in SCREENS],
         "featureList": [
-            "Swipe right to keep, left to delete, with undo",
-            "Review by day, by events or On This Day",
-            "HEVC video compression at High, Balanced or Compact quality",
-            "Keeps HDR, Dolby Vision, all audio tracks, date, location, favourite flag and albums",
-            "Large photos converted to HEIC",
-            "Similar photos with the sharpest shot kept automatically",
-            "Duplicates, screenshots and screen recordings",
+            "Shrink photos and videos into smaller copies, with a before and after",
+            "Copies keep date, place, favourite and albums",
+            "Clean near-identical shots, screenshots, screen recordings and blurry photos",
+            "Best shot of each similar set picked for you",
+            "Swipe left to delete, right to keep, up to shrink",
             "Review before anything is deleted",
-            "Analysed on device; photos never uploaded",
+            "Works on your iPhone; photos never uploaded",
         ],
-        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD",
-                   "description": "Free download with 3 compressions. SpaceKeep Pro is a one-time in-app purchase for unlimited compression, with Family Sharing."},
         "author": AUTHOR,
     }
     if APP_STORE_URL:
         app_ld["downloadUrl"] = app_ld["installUrl"] = APP_STORE_URL
     page_ld = {"@context": "https://schema.org", "@type": "WebPage", "name": "SpaceKeep", "url": SITE + BASE,
                "isPartOf": {"@type": "WebSite", "name": "emanuele.click", "url": f"{SITE}/"}}
-    preload = ('<link rel="preload" as="image" type="image/avif" href="/spacekeep/assets/screens/01-hero-360.avif" '
-               'imagesrcset="/spacekeep/assets/screens/01-hero-360.avif 360w, /spacekeep/assets/screens/01-hero-720.avif 720w" '
-               'imagesizes="340px" fetchpriority="high">\n')
-    guides = "".join(f'<li><a href="{post_url(a["slug"])}"><span>{e(a["title"])}</span></a></li>' for a in ARTICLES)
-    check = ICON["check"]
-    out = head(title=title, description=desc, path=BASE, og_title="SpaceKeep: Free up space. Keep every memory.",
+    preload = (f'<link rel="preload" as="image" href="{BASE}assets/art/wall-wide.webp" media="(min-width:701px)" fetchpriority="high">\n'
+               f'<link rel="preload" as="image" href="{BASE}assets/art/wall-phone.webp" media="(max-width:700px)" fetchpriority="high">\n')
+    guides = "".join(f'<li><a href="{post_url(a["slug"])}"><span>{e(a["title"])}</span></a></li>' for a in ARTICLES[:6])
+    out = head(title=title, description=desc, path=BASE, og_title="SpaceKeep: Free up space. Keep every photo.",
                ld=(app_ld, page_ld, faq_ld(LANDING_FAQ)), preload=preload)
     out += header(landing=True)
     out += f"""
 <main id="main">
-<section class="hero-band">
+<section class="top-sun">
+<div class="wall"><picture><source media="(max-width:700px)" srcset="{BASE}assets/art/wall-phone.webp"><img src="{BASE}assets/art/wall-wide.webp" width="2200" height="706" alt="" fetchpriority="high"></picture></div>
 <div class="wrap hero">
+<h1>Free up space. Keep every photo.</h1>
+<div class="hero-foot">
+<p class="sub">SpaceKeep shrinks your photos and videos, clears the junk and leaves the rest alone.</p>
+<div id="download">{store_cta("hero")}</div>
+</div>
+</div>
+</section>
+
+<div class="wrap blocks" id="features">
+<section class="block wide shrink" aria-labelledby="shrink-title">
 <div>
-<p class="eyebrow">iPhone storage cleaner</p>
-<h1>Free up space.<br><span class="serif grad">Keep every memory.</span></h1>
-<p class="lead">SpaceKeep finds what’s filling your iPhone and helps you <strong>shrink it or clear it</strong>: big videos, near-identical shots, duplicates and old screenshots. Nothing is deleted until you say so.</p>
-<div class="cta-row" id="download">{store_cta("hero")}</div>
-<ul class="trust" aria-label="Promises">
-<li>{check}Analysed on your iPhone</li>
-<li>{check}Review before delete</li>
-<li>{check}Pay once, no subscription</li>
-</ul>
+<p class="n">Shrink</p>
+<h2 id="shrink-title">Smaller. Can you tell?</h2>
+<p class="sub">Smaller copies of your photos and videos, with the same date, place and albums.</p>
+<div class="bar" role="img" aria-label="Example: 4.1 MB before, 1.3 MB after"><b>1.3 MB</b>4.1 MB</div>
+<p class="tiny">An example. Every photo is different.</p>
 </div>
-<div class="hero-shot">{picture("01-hero", "SpaceKeep's Space screen: 92.6 GB free of 256 GB, a storage bar for photos, videos and other, and a 21.4 GB freed badge over a fan of photos. Free up space. Keep every memory.", "340px", eager=True)}</div>
-</div>
-</section>
-
-<section class="section" aria-labelledby="ways-title">
-<div class="wrap">
-<h2 id="ways-title">Two ways to make room.<br><span class="serif grad">You choose which.</span></h2>
-<p class="section-lead">The Space tab shows what your photo library weighs and splits the work in two: shrink what you want to keep, remove what you don’t need.</p>
-<div class="ways">
-<div class="way">
-<h3 class="c-shrink">Shrink</h3>
-<p>Keeps everything. Same photos and videos, smaller files.</p>
-<ul>
-<li>Videos <span>HEVC, HDR kept</span></li>
-<li>Large photos <span>converted to HEIC</span></li>
-<li>Similar photos</li>
-<li>Screenshots</li>
-<li>Screen recordings</li>
-</ul>
-</div>
-<div class="way">
-<h3 class="c-delete">Remove</h3>
-<p>Clears what you won’t miss, after you’ve checked it.</p>
-<ul>
-<li>Duplicates</li>
-<li>Similar photos <span>best shot kept</span></li>
-<li>Screenshots</li>
-<li>Screen recordings</li>
-</ul>
-</div>
-</div>
+<div class="cmp">
+{art("before", 760, 760, "A seaside town, original photo", "")}{art("after", 760, 760, "The same photo, smaller file", "after")}
+<span>Before</span><span>After</span><i>{ICON["lr"]}</i>
+<input type="range" min="0" max="100" value="50" aria-label="Compare before and after" oninput="this.parentNode.style.setProperty('--x',this.value+'%')">
 </div>
 </section>
 
-<section class="section tint" id="features" aria-labelledby="swipe-title">
-<div class="wrap feature">
-<div class="feature-copy">
-<p class="eyebrow">Moments</p>
-<h2 id="swipe-title">Clean up in<br><span class="serif c-keep">minutes, not hours.</span></h2>
-<p>Go through your photos <strong>day by day</strong>, by events, or <strong>On This Day</strong>. Swipe right to keep, left to delete. Changed your mind? Undo.</p>
-<p>For videos and large photos, a third button <strong>shrinks</strong> them instead of deleting. And when you’d rather clear a whole day, the <strong>Library</strong> grid has multi-select.</p>
-</div>
-<div class="shot-wrap">{picture("02-swipe", "SpaceKeep's review screen for June 2024, photo 13 of 248: a photo card flies off to the right with a green Keep heart above Delete, Compress and Keep buttons. Clean up in minutes, not hours.", "(max-width:600px) 78vw, 320px", cls="shot")}</div>
-</div>
+<section class="block clean" aria-labelledby="clean-title">
+<p class="n">Clean</p>
+<h2 id="clean-title">The junk, already sorted.</h2>
+{art("piles", 900, 1423, "Four piles: near-identical shots, screenshots, screen recordings and blurry photos")}
 </section>
 
-<section class="section" aria-labelledby="shrink-title">
-<div class="wrap feature flip">
-<div class="feature-copy">
-<p class="eyebrow">Video compression</p>
-<h2 id="shrink-title">Same videos.<br><span class="serif c-shrink">Smaller files.</span></h2>
-<p>Videos are re-encoded with <strong>HEVC</strong> at the quality you pick. Every copy is checked before it’s saved, and <strong>you decide when the originals go</strong>.</p>
-<ul class="pills" aria-label="Quality options"><li>High</li><li>Balanced</li><li>Compact</li></ul>
-<ul class="checks">
-<li>{check}HDR and Dolby Vision preserved</li>
-<li>{check}Every audio track passed through</li>
-<li>{check}Original date, location, favourite flag and albums</li>
-</ul>
-<p><a href="{post_url("compress-videos-on-iphone")}">How video compression on iPhone works</a></p>
-</div>
-<div class="shot-wrap">{picture("03-shrink", "A 4K HDR concert video in SpaceKeep with a size meter: 1.9 GB before, 620 MB after, minus 68 percent, with HDR and date and place kept. Same videos. Smaller files. Sizes are an example.", "(max-width:600px) 78vw, 320px", cls="shot")}</div>
-</div>
+<section class="block swipe" aria-labelledby="swipe-title">
+<p class="n">Swipe</p>
+<h2 id="swipe-title"><span>Left goes.</span> <span>Right stays.</span></h2>
+{art("swipe", 900, 1200, "A chat screenshot swiped off to the left, a photo of a van in the desert kept on the right")}
 </section>
 
-<section class="section tint" aria-labelledby="best-title">
-<div class="wrap feature">
-<div class="feature-copy">
-<p class="eyebrow">Similar photos</p>
-<h2 id="best-title">Your best shot,<br><span class="serif c-keep">picked for you.</span></h2>
-<p>SpaceKeep finds sets of near-identical photos (bursts, retakes, the same view six times) using Apple’s Vision framework on your iPhone.</p>
-<p>The <strong>sharpest shot is picked automatically</strong> and kept at full quality. Prefer another one? Tap it. Exact duplicates are found too.</p>
-</div>
-<div class="shot-wrap">{picture("04-best-shot", "A mountain river photo marked Best shot in SpaceKeep, above three near-duplicates marked for removal: remove 3 near-duplicates, 14.6 MB. Your best shot, picked for you.", "(max-width:600px) 78vw, 320px", cls="shot")}</div>
-</div>
+<section class="block keeper" aria-labelledby="keeper-title">
+<h2 id="keeper-title">Five takes. One keeper.</h2>
+<p class="sub">It picks the best shot. You can change it.</p>
+{art("keeper", 900, 1531, "Four weaker takes above the best one, marked sharpest and better light")}
 </section>
 
-<section class="section" aria-labelledby="review-title">
-<div class="wrap feature flip">
-<div class="feature-copy">
-<p class="eyebrow">Review</p>
-<h2 id="review-title">Nothing goes<br><span class="serif c-delete">until you say so.</span></h2>
-<p>Swiping only marks photos. Before anything is deleted, you see <strong>everything you marked</strong> in one place, and can tap any photo to keep it after all.</p>
-<p>Confirmed deletions go to <strong>Recently Deleted</strong> in Photos, where they stay for 30 days.</p>
-</div>
-<div class="shot-wrap">{picture("05-review", "SpaceKeep's review summary for June 2024: 3.2 GB ready to free, 201 kept, 18 to compress, 29 to delete, one photo tapped back to Kept, a Confirm button and a note that Recently Deleted keeps items for 30 days. Nothing goes until you say so.", "(max-width:600px) 78vw, 320px", cls="shot")}</div>
-</div>
+<section class="block say" aria-labelledby="say-title">
+<h2 id="say-title">Nothing goes without your say.</h2>
+<p class="sub">Tap any photo to take it back.</p>
+{art("yoursay", 900, 1263, "Photos marked to delete, with one tapped back to Kept")}
 </section>
 
-<section class="section dark" aria-labelledby="private-title">
-<div class="wrap">
-<h2 id="private-title">Private by design.<br><span class="serif soft">Pay once.</span></h2>
-<p class="section-lead">Your library is personal. SpaceKeep treats it that way, and doesn’t charge you every week to clean it.</p>
-<ul class="promises">
-<li>{ICON["phone"]}<h3>Analysed on your iPhone</h3><p>Photos and videos are analysed and compressed on device. They’re never uploaded.</p></li>
-<li>{ICON["lock"]}<h3>You confirm every delete</h3><p>A review step before anything goes, and 30 days in Recently Deleted after.</p></li>
-<li>{ICON["infinity"]}<h3>No subscription, no ads</h3><p>The upgrade is a one-time purchase, shared with your family through Family Sharing.</p></li>
-</ul>
-<div class="price">
-<div class="plan"><h3>SpaceKeep</h3><p class="what">Free download</p><ul><li>Swipe review, undo and review screen</li><li>Similar photos with best shot</li><li>Duplicates, screenshots, screen recordings</li><li>3 compressions to try</li></ul></div>
-<div class="plan pro"><h3>SpaceKeep Pro</h3><p class="what">One-time purchase</p><ul><li>Unlimited compression</li><li>Family Sharing</li><li>Pay once, keep it</li></ul></div>
-</div>
-</div>
+<section class="block wide private" aria-labelledby="private-title">
+<h2 id="private-title">Your photos stay on your iPhone.</h2>
+<ul><li>No uploads</li><li>No account</li><li>No ads</li></ul>
+<p class="tiny">If you use iCloud Photos, Apple keeps syncing your library as usual. <a href="{BASE}privacy/">Privacy policy</a></p>
 </section>
-
-<section class="section" id="guides" aria-labelledby="guides-title">
-<div class="wrap">
-<h2 id="guides-title">Guides.</h2>
-<p class="section-lead">Honest how-tos for a full iPhone. Built-in iOS fixes first.</p>
-<ul class="guide-list">{guides}</ul>
 </div>
-</section>
 
 <section class="section" id="questions" aria-labelledby="questions-title">
 <div class="wrap faq">
@@ -384,12 +312,20 @@ def landing() -> str:
 </div>
 </section>
 
+<section class="section" id="guides" aria-labelledby="guides-title">
+<div class="wrap">
+<h2 id="guides-title">Phone full? Start here.</h2>
+<ul class="guide-list">{guides}</ul>
+<p class="back" style="margin-bottom:0"><a href="{BASE}blog/">All guides</a></p>
+</div>
+</section>
+
 <section class="final-cta" aria-labelledby="final-title">
 <div class="wrap">
-<img class="app-icon" src="{BASE}assets/icon-192.webp" width="80" height="80" alt="" loading="lazy">
-<h2 id="final-title">Make room for new memories.<br><span class="serif">Keep the old ones.</span></h2>
-{store_cta("light")}
-<p>Free on iPhone with iOS 26 or later. Questions? <a href="mailto:{SUPPORT}?subject=SpaceKeep">{SUPPORT}</a></p>
+<img class="app-icon" src="{BASE}assets/icon-192.webp" width="96" height="96" alt="" loading="lazy">
+<h2 id="final-title">Make some space.</h2>
+{store_cta()}
+<p>For iPhone and iPad, iOS 26 or later.</p>
 </div>
 </section>
 </main>
@@ -419,8 +355,8 @@ def blog_index() -> str:
 <main id="main" class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{BASE}">SpaceKeep</a></li><li><a href="{BASE}blog/" aria-current="page">Guides</a></li></ol></nav>
 <header class="blog-head">
-<h1>Guides.<br><span class="serif grad">More space, same memories.</span></h1>
-<p class="section-lead">Short answers first, then the built-in iOS steps, then the faster way. Written by Emanuele, the maker of SpaceKeep.</p>
+<h1>Phone full?</h1>
+<p class="sub">Short answers, starting with what your iPhone can already do.</p>
 </header>
 <ul class="post-cards">{cards}</ul>
 </main>
@@ -469,8 +405,8 @@ def post(a: dict) -> str:
 </div>
 <aside class="cta-card" aria-label="Get SpaceKeep">
 <img class="app-icon" src="{BASE}assets/icon-64.png" width="56" height="56" alt="" loading="lazy">
-<p><strong>SpaceKeep</strong>Free up iPhone storage without losing a memory. On device, review before delete, pay once.</p>
-{store_cta() if APP_STORE_URL else f'<a class="button light" href="{BASE}">See how it works</a>'}
+<p><strong>SpaceKeep</strong>Free up space. Keep every photo.</p>
+{store_cta() if APP_STORE_URL else f'<a class="button light" href="{BASE}">See the app</a>'}
 </aside>
 <section class="article-faq" aria-labelledby="faq-title">
 <h2 id="faq-title">Questions</h2>
@@ -490,13 +426,93 @@ def post(a: dict) -> str:
 
 
 # ---------------------------------------------------------------------------
+# Support and privacy
+# ---------------------------------------------------------------------------
+SUPPORT_FAQ = [
+    ("I deleted photos but my storage hasn’t changed.", "They’re in Recently Deleted, where Photos keeps them for up to 30 days. To free the space now, open Photos › Collections › Utilities › Recently Deleted and delete them there. This can’t be undone."),
+    ("How do I get a deleted photo back?", "Open Photos › Collections › Utilities › Recently Deleted, choose the photo and tap Recover. This works until the 30 days are up or the album is emptied."),
+    ("SpaceKeep doesn’t show all my photos.", "It only sees what you allow. On your iPhone go to Settings › Apps › SpaceKeep › Photos and choose Full Access."),
+    ("Some photos or videos weren’t shrunk.", "Files that wouldn’t get smaller are left as they are. If the original is only in iCloud, your iPhone needs a connection to download it first."),
+    ("Shrinking stopped halfway.", "Open SpaceKeep again and the job carries on. Your originals stay in place until you confirm."),
+    ("Does deleting here delete from iCloud too?", "If you use iCloud Photos, yes. Photos treats it like any other deletion, on all your devices."),
+    ("How do I restore a purchase or ask for a refund?", "Tap Restore Purchase in SpaceKeep’s settings, signed in with the Apple Account you used. Refunds are handled by Apple at <a href=\"https://reportaproblem.apple.com\">reportaproblem.apple.com</a>."),
+]
+
+
+def plain_page(slug: str, name: str, title: str, desc: str, body: str, ld=()) -> str:
+    path = f"{BASE}{slug}/"
+    out = head(title=title, description=desc, path=path, ld=(crumbs_ld([("SpaceKeep", BASE), (name, path)]), *ld))
+    out += header()
+    out += f"""
+<main id="main" class="narrow page">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{BASE}">SpaceKeep</a></li><li><a href="{path}" aria-current="page">{name}</a></li></ol></nav>
+{body.strip()}
+</main>
+"""
+    return out + FOOTER
+
+
+def support_page() -> str:
+    return plain_page("support", "Support", "SpaceKeep Support", "Help with SpaceKeep: getting photos back, freeing the space right away, photo access, iCloud Photos and contact.", f"""
+<h1>Support</h1>
+<p class="dek">Write to <a href="mailto:{SUPPORT}?subject=SpaceKeep%20support">{SUPPORT}</a>, or find your answer here.</p>
+<section class="article-faq" aria-labelledby="sfaq">
+<h2 id="sfaq">Common questions</h2>
+<div class="questions">
+{details(SUPPORT_FAQ)}
+</div>
+</section>
+<div class="prose">
+<h2>When you write</h2>
+<p>Tell us your iPhone model, your iOS version and what happened. Please don’t send personal photos.</p>
+<p>SpaceKeep is provided under Apple’s <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">standard licence agreement</a>. See also the <a href="{BASE}privacy/">privacy policy</a>.</p>
+</div>
+""", ld=(faq_ld(SUPPORT_FAQ),))
+
+
+def privacy_page() -> str:
+    return plain_page("privacy", "Privacy", "SpaceKeep Privacy Policy", "SpaceKeep works on your iPhone. Your photos are never uploaded to us, there is no account, no analytics and no tracking.", f"""
+<h1>Privacy policy</h1>
+<div class="prose">
+<p>Last updated <time datetime="{UPDATED}">{human_date(UPDATED)}</time>.</p>
+<p><strong>In short: your photos stay with you. SpaceKeep has no server, no account, no analytics and no ads. We don’t collect any data from the app.</strong></p>
+<h2>Your photos and videos</h2>
+<p>With your permission, SpaceKeep reads your photo library to find similar shots, screenshots, recordings and blurry photos, to make smaller copies and to delete what you confirm. All of this happens on your device. We never receive your photos, videos or anything about them. You can change or remove access at any time in your iPhone’s Settings.</p>
+<h2>iCloud Photos</h2>
+<p>If you use iCloud Photos and an original is only in iCloud, your iPhone downloads it from Apple so SpaceKeep can work on it. Copies you save and items you delete then sync through your own iCloud, as with any change in Photos. Apple provides that service; we can’t see it.</p>
+<h2>What is saved on your device</h2>
+<p>Your settings, what SpaceKeep has already looked at, your progress and the totals shown in the app and its widget. They stay on the device and are removed when you delete the app. Your photo library is not affected by deleting the app.</p>
+<h2>Purchases</h2>
+<p>Purchases are handled by Apple. We don’t receive your name, email or payment details.</p>
+<h2>Reminders</h2>
+<p>If you turn on reminders, your iPhone creates them itself.</p>
+<h2>Emails</h2>
+<p>If you write to us, we use your message and address only to reply, and keep them only as long as needed to help you.</p>
+<h2>Your rights</h2>
+<p>Depending on where you live, you may have the right to access, correct or delete your personal data, and to complain to a supervisory authority. As the app sends us nothing, this concerns only emails you have sent us. Write to <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>
+<p>If this policy changes, the date above changes too.</p>
+<hr>
+<div lang="it">
+<h2>Informativa sulla privacy (italiano)</h2>
+<p><strong>In breve: le tue foto restano a te. SpaceKeep non ha server, account, statistiche d’uso o pubblicità. Non raccogliamo dati dall’app.</strong></p>
+<p><strong>Foto e video.</strong> Con il tuo permesso, SpaceKeep legge la libreria per trovare foto simili, screenshot, registrazioni e foto sfocate, creare copie più leggere ed eliminare ciò che confermi. Tutto avviene sul dispositivo: non riceviamo mai le tue foto o i tuoi video. Puoi togliere l’accesso nelle Impostazioni.</p>
+<p><strong>Foto di iCloud.</strong> Se un originale è solo su iCloud, l’iPhone lo scarica da Apple. Le modifiche si sincronizzano con il tuo iCloud, come ogni modifica in Foto.</p>
+<p><strong>Sul dispositivo.</strong> Impostazioni, avanzamento e totali restano sul dispositivo e vengono rimossi eliminando l’app.</p>
+<p><strong>Acquisti.</strong> Sono gestiti da Apple. Non riceviamo nome, email o dati di pagamento.</p>
+<p><strong>Contatti e diritti.</strong> Usiamo le email solo per risponderti. Per accedere ai tuoi dati o farli eliminare scrivi a <a href="mailto:{SUPPORT}">{SUPPORT}</a>. Puoi anche rivolgerti al Garante per la protezione dei dati personali.</p>
+</div>
+</div>
+""")
+
+
+# ---------------------------------------------------------------------------
 # Sitemap: replace only the /spacekeep/ lines
 # ---------------------------------------------------------------------------
 def update_sitemap() -> None:
     path = ROOT / "sitemap.xml"
     text = path.read_text()
     lines = [l for l in text.splitlines() if f"{SITE}{BASE}" not in l]
-    urls = [BASE, f"{BASE}blog/"] + [post_url(a["slug"]) for a in ARTICLES]
+    urls = [BASE, f"{BASE}blog/", f"{BASE}support/", f"{BASE}privacy/"] + [post_url(a["slug"]) for a in ARTICLES]
     new = [f"  <url><loc>{SITE}{u}</loc><lastmod>{UPDATED}</lastmod></url>" for u in urls]
     end = next(i for i, l in enumerate(lines) if "</urlset>" in l)
     lines[end:end] = new
@@ -519,8 +535,10 @@ def main() -> None:
     write("blog/index.html", blog_index())
     for a in ARTICLES:
         write(f"blog/{a['slug']}/index.html", post(a))
+    write("support/index.html", support_page())
+    write("privacy/index.html", privacy_page())
     update_sitemap()
-    print(f"Built {2 + len(ARTICLES)} pages into {OUT}")
+    print(f"Built {4 + len(ARTICLES)} pages into {OUT}")
 
 
 if __name__ == "__main__":

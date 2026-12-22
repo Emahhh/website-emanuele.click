@@ -6,7 +6,7 @@ Lives in `_build/`, so GitHub Pages doesn't publish it. Research done 9 December
 
 - **The SERPs belong to publishers** (Tom's Guide, MacRumors, AppleInsider) and **cleaner vendors** (MacPaw, CleverFiles). Publisher articles are generic checklists. Vendor articles send readers to the app straight after step 1.
 - **Competitor apps are mostly subscriptions**, often weekly (Cleanup, Swipewipe, Slidebox). CleanMy®Phone and Clever Cleaner also offer lifetime options. App Store reviews complain about subscriptions and cancelling.
-- **Nobody explains what's kept when video is compressed.** Nobody covers HDR/Dolby Vision, date, location or albums surviving compression. This is SpaceKeep's clearest difference, so the compression post leads with it.
+- **Nobody explains what's kept when video is compressed.** Nobody covers HDR, date, location or albums surviving compression. This is SpaceKeep's clearest difference, so the compression post leads with it.
 - **Near-duplicates vs Duplicates album.** Publisher articles stop at Apple's Duplicates album, which only catches exact copies. "Similar photos / best shot" is underserved.
 - **Honesty is a differentiator.** Many cleaners imply they clear "junk" or System Data, which iOS doesn't allow. The System Data post says plainly what no app can do.
 
@@ -38,7 +38,7 @@ Lives in `_build/`, so GitHub Pages doesn't publish it. Research done 9 December
 ## Before launch
 
 1. Set `APP_STORE_ID` in `build.py` and rebuild. This adds the badge, the Smart App Banner and `downloadUrl`.
-2. Publish a SpaceKeep privacy policy page. The app needs a hosted URL (see `Docs/ReleaseReadiness.md` in the app repo). Then link it in the footer.
+2. Put `https://emanuele.click/spacekeep/privacy/` and `/spacekeep/support/` in App Store Connect and in the app.
 3. Add the site to Search Console as a URL-prefix property, or check the existing one covers `/spacekeep/`. Submit the sitemap.
 4. Re-check the competitor table in the cleaner-apps post every few months.
 

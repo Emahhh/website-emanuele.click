@@ -2,8 +2,10 @@
 
 Rules for anything written here:
 - Native iOS methods first, SpaceKeep as one option.
-- Every claim about SpaceKeep must match the app's README (features, free tier of 3
-  compressions, one-time Pro with Family Sharing, on-device analysis, review before delete).
+- Every claim about SpaceKeep must match what the app does now: Shrink (photos and videos),
+  Clean (near-identical, screenshots, screen recordings, blurry) and Swipe. On device,
+  nothing deleted before a review.
+- Don't mention paid versions or prices of SpaceKeep; the App Store page covers that.
 - No invented numbers. Sizes per minute come from Apple's own Settings screen and are
   described as estimates. Competitor pricing is described as a model, not a price.
 
@@ -23,8 +25,8 @@ ARTICLES = [
 "minutes": 6,
 "query": "iphone storage full",
 "figure": "01-hero",
-"figure_alt": "SpaceKeep's Space screen showing how much of the iPhone's storage is used, with photos, videos and other data in a bar. Free up space. Keep every memory.",
-"figure_caption": "<strong>See what’s actually big</strong>SpaceKeep’s Space tab breaks your photo library down by type, next to your iPhone’s free space.",
+"figure_alt": "SpaceKeep: a wall of photos pressing down on the space you can get back. Free up space. Keep every photo.",
+"figure_caption": "<strong>See what you can get back</strong>SpaceKeep shows how much space your photo library could give back. The number here is an example.",
 "answer": "Open <strong>Settings › General › iPhone Storage</strong> to see what’s using space. For most people it’s <strong>Photos</strong>, and inside Photos it’s <strong>videos</strong>. Empty <strong>Recently Deleted</strong> first (deleted items keep using space for up to 30 days), then shrink or remove large videos, duplicates and old screenshots. Offload apps you don’t use, and only then look at System Data.",
 "body": """
 <h2>1. Find out what’s actually using the space</h2>
@@ -70,7 +72,7 @@ ARTICLES = [
 </ul>
 
 <h2>Doing steps 3–5 in one place</h2>
-<p>Steps 3 to 5 are where the space is, and doing them in the Photos app means a lot of scrolling. That’s why I made <a href="{APP}">SpaceKeep</a>. Its Space tab shows what your library weighs and splits the work into <strong>Shrink</strong> (videos, large photos, similar photos, screenshots and screen recordings, keeping everything) and <strong>Remove</strong> (duplicates, similar photos, screenshots and screen recordings). Everything is analysed on your iPhone, and nothing is deleted until you confirm.</p>
+<p>Steps 3 to 5 are where the space is, and doing them in the Photos app means a lot of scrolling. That’s why I made <a href="{APP}">SpaceKeep</a>. <strong>Shrink</strong> makes smaller copies of photos and videos you want to keep. <strong>Clean</strong> sorts near-identical shots, screenshots, screen recordings and blurry photos into piles. It all happens on your iPhone, and nothing is deleted until you confirm.</p>
 """,
 "faq": [
 ("Why is my iPhone storage still full after deleting photos?", "Deleted photos and videos go to Recently Deleted and keep using space for up to 30 days. Empty it in Photos › Collections › Utilities › Recently Deleted to free the space now."),
@@ -90,9 +92,9 @@ ARTICLES = [
 "dek": "You don’t have to choose between a working phone and your memories. Here’s what frees space while keeping every photo.",
 "minutes": 5,
 "query": "free up space on iphone without deleting photos",
-"figure": "03-shrink",
-"figure_alt": "A video in SpaceKeep with a before and after size meter, 1.9 GB before and 620 MB after, with HDR and date and place kept. Same videos. Smaller files.",
-"figure_caption": "<strong>Same video, smaller file</strong>Shrinking re-encodes a video and keeps its date, place, favourite flag and albums. Sizes shown are an example.",
+"figure": "02-shrink",
+"figure_alt": "The same photo of a seaside town before and after in SpaceKeep, 4.1 MB and 1.3 MB.",
+"figure_caption": "<strong>Same photo, smaller file</strong>You compare before and after, then decide. Sizes shown are an example.",
 "answer": "Three things free real space without losing a single memory: <strong>Optimize iPhone Storage</strong> (if you use iCloud Photos), <strong>compressing large videos</strong> into smaller copies, and saving new photos and videos in <strong>High Efficiency</strong> format. After that, clear Messages attachments and offload apps you don’t use.",
 "body": """
 <h2>1. Turn on Optimize iPhone Storage (if you use iCloud Photos)</h2>
@@ -120,12 +122,12 @@ ARTICLES = [
 <p>If you did delete things along the way, they sit in <strong>Recently Deleted</strong> for up to 30 days. Empty it (Photos › Collections › Utilities) to get the space back now.</p>
 
 <h2>Doing it with SpaceKeep</h2>
-<p>In <a href="{APP}">SpaceKeep</a>, the <strong>Shrink</strong> side of the Space tab is built for exactly this: it keeps everything. It compresses videos with HEVC at <em>High</em>, <em>Balanced</em> or <em>Compact</em> quality, keeps HDR and Dolby Vision, passes every audio track through, and saves each copy with its original date, location, favourite flag and albums. Large photos can be converted to HEIC. Each copy is checked before it’s saved, and you decide when the originals go. The free version includes 3 compressions; SpaceKeep Pro, a one-time purchase, makes them unlimited.</p>
+<p><strong>Shrink</strong> in <a href="{APP}">SpaceKeep</a> is made for this. It creates smaller copies of your photos and videos at one of two settings, <em>Looks the same</em> or <em>Smallest</em>, and shows you before and after. Each copy is checked and keeps the original’s date, place, favourite and albums. The originals go only when you confirm.</p>
 """,
 "faq": [
 ("Does Optimize iPhone Storage lower the quality of my photos?", "No. The full-resolution originals stay in iCloud. Your iPhone keeps smaller versions and downloads the original when you open or edit a photo."),
 ("Can I compress photos on iPhone without losing quality?", "Converting JPEG photos to HEIC usually saves space with no visible difference. Any re-encoding is technically lossy, so keep the originals until you’ve checked the copies."),
-("Will compressing a video change its date in Photos?", "It depends on the tool. Many apps save the compressed copy as a new video with today’s date. SpaceKeep copies over the original date, location, favourite flag and albums."),
+("Will compressing a video change its date in Photos?", "It depends on the tool. Many apps save the compressed copy as a new video with today’s date. SpaceKeep copies over the original date, place, favourite and albums."),
 ("What uses space besides photos?", "Apps and their data, Messages attachments, downloaded music, podcasts and videos, and System Data. Settings › General › iPhone Storage shows the split."),
 ],
 "related": ["compress-videos-on-iphone", "icloud-storage-vs-iphone-storage", "iphone-storage-full"],
@@ -139,9 +141,9 @@ ARTICLES = [
 "dek": "Your videos are probably the biggest thing on your phone. They can be a lot smaller without looking any different.",
 "minutes": 6,
 "query": "compress videos on iphone",
-"figure": "03-shrink",
-"figure_alt": "A 4K HDR video in SpaceKeep, 1.9 GB before and 620 MB after compression, with HDR and date and place kept. Same videos. Smaller files.",
-"figure_caption": "<strong>Same video, smaller file</strong>HDR, date and place carry over to the compressed copy. Sizes shown are an example; results depend on the video.",
+"figure": "02-shrink",
+"figure_alt": "SpaceKeep's before and after comparison, with a bar showing 4.1 MB becoming 1.3 MB.",
+"figure_caption": "<strong>Compare before you decide</strong>Shrink works on photos and videos. This example is a photo; results vary.",
 "answer": "iPhone has no built-in “compress” button for existing videos. For <strong>new</strong> videos, choose <strong>High Efficiency</strong> and a lower resolution in Settings › Camera. For <strong>existing</strong> videos, re-encode them with <strong>HEVC</strong> at a balanced quality in an app that keeps the original’s date, location and albums, check the copy, then delete the original.",
 "body": """
 <h2>Why videos get so big</h2>
@@ -166,7 +168,7 @@ ARTICLES = [
 <p>If you’re going to shrink dozens of videos, these are the questions that matter:</p>
 <ul>
 <li><strong>Does it use HEVC?</strong> It’s the most efficient codec iPhones play natively.</li>
-<li><strong>Does it keep HDR and Dolby Vision?</strong> Some converters flatten HDR to standard range, and the colours look washed out.</li>
+<li><strong>Does it keep HDR?</strong> Some converters flatten HDR to standard range, and the colours look washed out.</li>
 <li><strong>Does it keep all the audio?</strong> Some videos have more than one audio track.</li>
 <li><strong>Does the copy keep the date, location, favourite flag and albums?</strong> Otherwise your “memories” end up in the wrong place in your library.</li>
 <li><strong>Does it run on your phone?</strong> Uploading gigabytes of personal video to a server is slow and a privacy question.</li>
@@ -174,14 +176,12 @@ ARTICLES = [
 </ul>
 
 <h2>Compressing videos with SpaceKeep</h2>
-<p>This is what <a href="{APP}">SpaceKeep</a> was built around. In the <strong>Space</strong> tab, open <strong>Videos</strong> under <strong>Shrink</strong>, or select videos in the Library grid, and choose a quality:</p>
+<p>In <a href="{APP}">SpaceKeep</a>, open <strong>Shrink</strong>, choose which videos to include and pick a size:</p>
 <ul>
-<li><strong>High</strong>: the smallest difference from the original.</li>
-<li><strong>Balanced</strong>: a good default for most clips.</li>
-<li><strong>Compact</strong>: the most space back, for videos you want to keep but don’t need at full quality.</li>
+<li><strong>Looks the same</strong>: up to 1080p at 30 frames per second. The right choice for most videos.</li>
+<li><strong>Smallest</strong>: up to 720p at 30 frames per second, for videos you want to keep but don’t need in full detail.</li>
 </ul>
-<p>Videos are re-encoded with HEVC on your iPhone. HDR and Dolby Vision are preserved and every audio track is passed through. Each copy is validated, then saved with its original date, location, favourite flag and albums. Then you decide when the originals go; deleted originals stay in Recently Deleted for 30 days.</p>
-<p>The free version includes 3 compressions, enough to see the result on your own videos. SpaceKeep Pro is a one-time purchase that makes compression unlimited, and it works with Family Sharing.</p>
+<p>Videos are re-encoded with HEVC on your iPhone. HDR stays HDR and the audio is kept. Each copy is checked, then saved with the original’s date, place, favourite and albums. You confirm before the originals are replaced; they then stay in Recently Deleted for up to 30 days.</p>
 
 <h2>How much space will you get back?</h2>
 <p>It depends on the video. Long clips recorded in 4K or in H.264 usually shrink the most; short clips already recorded as 1080p HEVC shrink the least. Try a few of your largest videos first and compare.</p>
@@ -190,7 +190,7 @@ ARTICLES = [
 ("Does compressing a video reduce quality?", "Technically yes, because HEVC is lossy. At a balanced setting, the difference is usually not visible on a phone screen. Keep the original until you’ve watched the copy."),
 ("What is the best format for iPhone videos?", "HEVC (High Efficiency in Settings › Camera › Formats). It’s smaller than H.264 for the same quality and plays natively on iPhone, iPad and Mac."),
 ("Can I compress a video in the Photos app?", "No. Photos can trim a video, but it can’t re-encode it at a lower bitrate. You need iMovie or a dedicated app."),
-("Will a compressed video still be HDR?", "Only if the tool preserves it. SpaceKeep keeps HDR and Dolby Vision in the compressed copy."),
+("Will a compressed video still be HDR?", "Only if the tool preserves it. SpaceKeep’s smaller copies stay HDR."),
 ("Does compressing videos also free up iCloud space?", "If you use iCloud Photos and delete the original after saving the smaller copy, the smaller copy is what syncs, so your iCloud usage goes down too."),
 ],
 "related": ["free-up-space-without-deleting-photos", "iphone-storage-full", "icloud-storage-vs-iphone-storage"],
@@ -204,9 +204,9 @@ ARTICLES = [
 "dek": "iPhone has a free duplicate finder built in. It’s good at exact copies and ignores everything else.",
 "minutes": 4,
 "query": "delete duplicate photos iphone",
-"figure": "04-best-shot",
-"figure_alt": "A set of near-identical landscape photos in SpaceKeep: the sharpest is marked Best shot and the other three are marked for removal. Your best shot, picked for you.",
-"figure_caption": "<strong>Duplicates and near-duplicates</strong>SpaceKeep groups exact and near-identical photos and keeps the sharpest one.",
+"figure": "03-clean",
+"figure_alt": "SpaceKeep's four piles: near-identical, screenshots, screen recordings and blurry.",
+"figure_caption": "<strong>The junk, already sorted</strong>Near-identical shots get a pile of their own. Sizes shown are an example.",
 "answer": "Open <strong>Photos › Collections › Utilities › Duplicates</strong>. Tap <strong>Merge</strong> on a set, or <strong>Select › Select All › Merge</strong> for every set. Photos keeps one copy and moves the others to Recently Deleted. The album only catches <strong>exact or almost exact</strong> copies; for bursts and similar shots, see the second half of this guide.",
 "body": """
 <h2>Use the built-in Duplicates album</h2>
@@ -229,8 +229,8 @@ ARTICLES = [
 </ul>
 <p>It works, but it’s slow, and it’s hard to tell which of six similar shots is the sharpest on a small screen.</p>
 
-<h2>Doing both with SpaceKeep</h2>
-<p><a href="{APP}">SpaceKeep</a> handles duplicates and near-duplicates in one place. It uses Apple’s Vision framework on your iPhone to group similar photos, then picks the sharpest one automatically and keeps it at full quality. You see every set before anything is deleted, and you can tap any photo to keep it instead. More in <a href="{L:delete-similar-photos-iphone}">how to delete similar photos and keep the best one</a>.</p>
+<h2>Near-duplicates with SpaceKeep</h2>
+<p><strong>Clean</strong> in <a href="{APP}">SpaceKeep</a> groups near-identical photos on your iPhone and picks the best of each set, looking at things like sharpness, open eyes and light. You see every set before anything is deleted and can tap any photo to keep it. More in <a href="{L:delete-similar-photos-iphone}">how to delete similar photos and keep the best one</a>.</p>
 """,
 "faq": [
 ("Where is the Duplicates album on iPhone?", "In Photos, under Collections › Utilities › Duplicates. It only appears when Photos has found duplicates."),
@@ -249,9 +249,9 @@ ARTICLES = [
 "dek": "Eight shots of the same sunset is normal. Keeping all eight isn’t necessary.",
 "minutes": 4,
 "query": "delete similar photos iphone",
-"figure": "04-best-shot",
-"figure_alt": "SpaceKeep's similar photos screen: a large landscape marked Best shot above three near-duplicates marked for removal. Your best shot, picked for you.",
-"figure_caption": "<strong>Your best shot, picked for you</strong>The sharpest photo in each set is kept at full quality. You can change the pick.",
+"figure": "05-keeper",
+"figure_alt": "Five takes of the same beach photo in SpaceKeep, with the best one marked sharpest and better light.",
+"figure_caption": "<strong>Five takes, one keeper</strong>SpaceKeep picks the best shot and says why. You can change the pick.",
 "answer": "iPhone’s Duplicates album doesn’t group <strong>similar</strong> photos. Review them by hand (Select, then drag across the shots to remove), use <strong>Keep Only Favourites</strong> for bursts, or use an app that groups near-identical shots and picks the sharpest one for you, then lets you confirm.",
 "body": """
 <h2>Similar photos vs duplicates</h2>
@@ -281,12 +281,12 @@ ARTICLES = [
 </ul>
 
 <h2>Letting SpaceKeep pick</h2>
-<p><a href="{APP}">SpaceKeep</a> finds similar photos with Apple’s Vision framework, on your iPhone. In each set, the sharpest shot is picked automatically and kept at full quality; the rest are marked to remove. You can tap any photo to keep it instead. You can also choose to shrink similar photos rather than remove them. Nothing is deleted until you confirm, and deleted photos stay in Recently Deleted for 30 days.</p>
+<p><a href="{APP}">SpaceKeep</a> groups near-identical photos on your iPhone and picks the best one, with the reason: sharpest, eyes open, better light. The rest are marked to go. Tap any photo to keep it instead. Nothing is deleted until you confirm, and deleted photos stay in Recently Deleted for up to 30 days.</p>
 """,
 "faq": [
 ("Does iPhone have a similar photos finder?", "Not as such. The Duplicates album finds exact or almost exact copies. Similar shots need a manual review or a third-party app."),
 ("How do I delete a burst but keep one photo?", "Open the burst, tap Select, tick the photo to keep, tap Done and choose Keep Only Favourites."),
-("How does an app decide which photo is best?", "SpaceKeep scores sharpness and keeps the sharpest photo in each set at full quality. You can always change the choice before anything is deleted."),
+("How does an app decide which photo is best?", "SpaceKeep looks at things like sharpness, faces, open eyes and light, and tells you why it chose a photo. You can always change the choice before anything is deleted."),
 ("Are my photos uploaded to compare them?", "Not with SpaceKeep. The analysis runs on your iPhone and your photos are never uploaded."),
 ],
 "related": ["delete-duplicate-photos-iphone", "clean-up-photo-library-fast", "free-up-space-without-deleting-photos"],
@@ -333,7 +333,7 @@ ARTICLES = [
 
 <h2>A better use of your time</h2>
 <p>You can’t control System Data directly, but you can control your photo library, which is usually much bigger. Start with <a href="{L:iphone-storage-full}">the full checklist for a full iPhone</a>, or go straight to <a href="{L:compress-videos-on-iphone}">compressing your largest videos</a>.</p>
-<p>To be clear about what <a href="{APP}">SpaceKeep</a> does: it works on your photo library only (videos, photos, similar shots, screenshots and screen recordings). Like every App Store app, it can’t clear System Data, and it doesn’t pretend to.</p>
+<p>To be clear about what <a href="{APP}">SpaceKeep</a> does: it works on your photo library only (photos and videos). Like every App Store app, it can’t clear System Data, and it doesn’t pretend to.</p>
 """,
 "faq": [
 ("Is System Data the same as “Other” storage?", "Yes. Older versions of iOS called it Other. Newer versions call it System Data."),
@@ -389,7 +389,7 @@ ARTICLES = [
 </ol>
 
 <h2>Where SpaceKeep fits</h2>
-<p><a href="{APP}">SpaceKeep</a> works on the Photos library on your iPhone. If you use iCloud Photos, the changes you confirm sync like any edit in Photos: removed items leave iCloud too (after Recently Deleted), and compressed copies replace large originals once you delete them. The analysis happens on your iPhone; your photos are never uploaded by SpaceKeep.</p>
+<p><a href="{APP}">SpaceKeep</a> works on the Photos library on your iPhone. If you use iCloud Photos, the changes you confirm sync like any edit in Photos: removed items leave iCloud too (after Recently Deleted), and compressed copies replace large originals once you delete them. The work happens on your iPhone; SpaceKeep never uploads your photos.</p>
 """,
 "faq": [
 ("Does buying iCloud storage free up space on my iPhone?", "Only indirectly. It gives iCloud Photos room to store your full library, so Optimize iPhone Storage can keep smaller copies on your phone."),
@@ -408,9 +408,9 @@ ARTICLES = [
 "dek": "Thousands of screenshots, most of them useless after a day. Here’s how to clear them in a minute without losing the few that matter.",
 "minutes": 3,
 "query": "delete screenshots iphone",
-"figure": "05-review",
-"figure_alt": "SpaceKeep's review summary: 3.2 GB ready to free, a strip of items to delete with one photo tapped back to Kept, and a Confirm button. Nothing goes until you say so.",
-"figure_caption": "<strong>Check before it goes</strong>A review step lists what will be deleted. Tap anything to keep it.",
+"figure": "06-yoursay",
+"figure_alt": "Photos marked to delete in SpaceKeep, with one tapped back to Kept.",
+"figure_caption": "<strong>Check before it goes</strong>Tap any photo to take it back.",
 "answer": "Open <strong>Photos › Collections › Media Types › Screenshots</strong>, tap <strong>Select</strong>, then drag your finger across the rows to select many at once and tap the <strong>bin</strong>. Do the same in <strong>Screen Recordings</strong>, which are often bigger. Then empty <strong>Recently Deleted</strong> to free the space.",
 "body": """
 <h2>Delete screenshots in bulk</h2>
@@ -432,7 +432,7 @@ ARTICLES = [
 <p>Tickets, receipts and boarding passes are often screenshots. Before a big delete, it’s worth searching Photos for words like “ticket”, “order” or “booking”: Photos recognises text in images, so those screenshots come up in search.</p>
 
 <h2>Faster with SpaceKeep</h2>
-<p>In <a href="{APP}">SpaceKeep</a>’s Space tab, screenshots and screen recordings appear under both <strong>Remove</strong> and <strong>Shrink</strong>, so you can delete them or keep them smaller. Multi-select in the Library works the same way, and nothing is deleted until you confirm on the review screen.</p>
+<p><a href="{APP}">SpaceKeep</a> puts screenshots and screen recordings in their own piles under <strong>Clean</strong>. Take back the ones you need with a tap, then confirm the rest. You can also swipe through them one by one.</p>
 """,
 "faq": [
 ("Is there a way to delete all screenshots at once on iPhone?", "There’s no single button, but in the Screenshots album you can tap Select and drag across rows to select hundreds in seconds, then delete them together."),
@@ -451,9 +451,9 @@ ARTICLES = [
 "dek": "Scrolling through 30,000 photos isn’t a plan. Here’s one that works in short sessions.",
 "minutes": 5,
 "query": "how to clean up iphone photos",
-"figure": "02-swipe",
-"figure_alt": "SpaceKeep's dark review screen for June 2024: a photo card flies off to the right with a green Keep heart, above Delete, Compress and Keep buttons. Clean up in minutes, not hours.",
-"figure_caption": "<strong>Swipe right to keep, left to delete</strong>Review one day at a time, with undo, and a check before anything is removed.",
+"figure": "04-swipe",
+"figure_alt": "A photo card in SpaceKeep between a red side, Left goes, and a yellow side, Right stays.",
+"figure_caption": "<strong>Left goes, right stays</strong>Nothing is deleted until you finish the round.",
 "answer": "Don’t start at the top of your library. First take the <strong>big, easy wins</strong> (Recently Deleted, large videos, duplicates, screenshots). Then review <strong>one day or event at a time</strong> in short sessions, deciding quickly: keep, delete, or shrink. Confirm deletions in one batch at the end.",
 "body": """
 <h2>Step 1: Take the big wins first</h2>
@@ -480,8 +480,7 @@ ARTICLES = [
 <p>Ten minutes a week keeps a library manageable. “On This Day” is a nice prompt: you’re looking at those photos anyway.</p>
 
 <h2>Swiping through it with SpaceKeep</h2>
-<p><a href="{APP}">SpaceKeep</a>’s <strong>Moments</strong> tab is made for this. Review your photos day by day, by events, or “On This Day”. Swipe right to keep, left to delete, with undo; for items that can be compressed, a third button shrinks them instead. Nothing is deleted while you swipe: you see everything you marked on a review screen and confirm it once. Deleted items stay in Recently Deleted for 30 days.</p>
-<p>The <strong>Library</strong> tab shows a grid by day with multi-select, for when you want to clear a whole day at once.</p>
+<p><strong>Swipe</strong> in <a href="{APP}">SpaceKeep</a> is made for this. Pick a month, your recent photos, screenshots, videos or On This Day. Swipe left to delete, right to keep, up to shrink. Nothing changes until you finish the round, and you can take any photo back before you confirm. Photos you kept don’t come up again.</p>
 """,
 "faq": [
 ("What’s the fastest way to delete lots of photos on iPhone?", "In Photos, tap Select and drag across rows to select many at once. For deciding photo by photo, a swipe-based app is faster than tapping."),
@@ -497,12 +496,12 @@ ARTICLES = [
 "title": "Best iPhone cleaner apps without a subscription",
 "seo_title": "Best iPhone Cleaner App Without a Subscription (2026)",
 "description": "An honest look at iPhone cleaner apps and their pricing: which offer a one-time purchase, what free really includes, and what to check before installing one.",
-"dek": "Most storage cleaners are subscriptions, often weekly. Here’s what to check, and the ones with a pay-once option.",
+"dek": "Most storage cleaners are subscriptions, often weekly. Here’s what to check before you install one.",
 "minutes": 6,
 "query": "best iphone cleaner app no subscription",
-"figure": "06-private",
-"figure_alt": "SpaceKeep's privacy and pricing summary: analysed on your iPhone, pay once and keep it forever with no subscription and no ads, and Family Sharing. Private by design. Pay once.",
-"figure_caption": "<strong>Private by design. Pay once.</strong>SpaceKeep’s Pro upgrade is a one-time purchase with Family Sharing.",
+"figure": "07-private",
+"figure_alt": "SpaceKeep: Your photos stay on your iPhone.",
+"figure_caption": "<strong>Your photos stay on your iPhone</strong>SpaceKeep has no uploads and no account.",
 "answer": "Before any app: the free tools in <strong>Settings › General › iPhone Storage</strong> and the Photos <strong>Duplicates</strong> album go a long way. If you want an app, check three things: whether it’s a <strong>subscription or a one-time purchase</strong>, whether your photos are <strong>analysed on device</strong>, and whether you <strong>review everything before it’s deleted</strong>.",
 "body": """
 <p class="note">Disclosure: I make SpaceKeep, one of the apps below. App pricing changes often and differs by country; the pricing models here are from the App Store listings as of December 2026. Check the listing’s <em>In-App Purchases</em> section before you download.</p>
@@ -530,7 +529,7 @@ ARTICLES = [
 <div class="table-wrap"><table>
 <thead><tr><th>App</th><th>Pricing model (App Store, Dec 2026)</th><th>Good at</th></tr></thead>
 <tbody>
-<tr><td><strong>SpaceKeep</strong></td><td>Free download with 3 compressions. Pro is a <strong>one-time purchase</strong> with Family Sharing. No subscription, no ads.</td><td>Video compression that keeps HDR, date, location and albums; best-shot picking; swipe review; on device.</td></tr>
+<tr><td><strong>SpaceKeep</strong></td><td>Not out yet. <strong>No subscription.</strong> The App Store page will show the details.</td><td>Smaller copies of photos and videos that keep date, place and albums; best-shot picking; swipe review; on device.</td></tr>
 <tr><td><strong>CleanMy®Phone</strong> (MacPaw)</td><td>Subscription, with a lifetime option listed.</td><td>Polished all-round cleaner from the makers of CleanMyMac.</td></tr>
 <tr><td><strong>Clever Cleaner</strong></td><td>Free with daily limits; paid plans include a lifetime option.</td><td>A generous free tier.</td></tr>
 <tr><td><strong>Slidebox</strong></td><td>Subscription; a lifetime option has been offered.</td><td>Swipe-to-sort into albums as well as delete.</td></tr>
@@ -539,11 +538,11 @@ ARTICLES = [
 </tbody></table></div>
 <p>This isn’t a full feature review of every app. It’s the part of the decision that’s easiest to get wrong: what you’ll pay, and how often.</p>
 
-<h2>Why SpaceKeep is a one-time purchase</h2>
-<p>I built <a href="{APP}">SpaceKeep</a> because I wanted to free up space without losing memories, and without a weekly bill. Reviewing and removing photos, finding similar shots and picking the best one work in the free app. The free version also includes 3 compressions, so you can see the results on your own library. SpaceKeep Pro unlocks unlimited compression with a single purchase, shared with your family through Family Sharing. Everything is analysed on your iPhone, photos are never uploaded, and nothing is deleted until you confirm.</p>
+<h2>Why I made SpaceKeep</h2>
+<p>I built <a href="{APP}">SpaceKeep</a> because I wanted to free up space without losing photos, and without a weekly bill. It shrinks photos and videos, sorts the junk and lets you swipe through the rest. Everything happens on your iPhone, photos are never uploaded, and nothing is deleted until you confirm.</p>
 """,
 "faq": [
-("Is there an iPhone cleaner app without a subscription?", "Yes. SpaceKeep’s Pro upgrade is a one-time purchase, and some other cleaners offer a lifetime option alongside their subscriptions. Check the In-App Purchases section of each listing."),
+("Is there an iPhone cleaner app without a subscription?", "Yes. SpaceKeep has no subscription, and some other cleaners offer a lifetime option alongside theirs. Check the In-App Purchases section of each listing."),
 ("Are iPhone cleaner apps safe?", "Deleting through Photos is safe as long as you review what’s deleted; items stay in Recently Deleted for 30 days. Prefer apps that work on device and don’t claim to clean system files, which iOS doesn’t allow."),
 ("Can a cleaner app clear System Data or junk files on iPhone?", "No. App Store apps can only work with what you give them access to, such as your Photos library or Contacts."),
 ("Do I need a cleaner app at all?", "Not always. iPhone Storage recommendations, the Duplicates album and Media Types albums handle a lot. Apps help with near-duplicates, fast review and video compression."),

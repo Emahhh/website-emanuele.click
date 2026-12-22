@@ -319,7 +319,7 @@ details a, .prose a, .split-copy a, .dek a, .fine a { color:var(--accent); text-
   .compare th, .compare td { padding:12px 12px; font-size:14px; }
   .compare td { width:auto; }
   .cta-card { grid-template-columns:auto 1fr; }
-  .cta-card .store-badge { grid-column:1 / -1; }
+  .cta-card .store-badge, .cta-card .store-soon { grid-column:1 / -1; }
   .prose p, .prose li { font-size:16px; }
   .prose figure { flex-direction:column; align-items:flex-start; }
   .prose figure img { width:min(240px,70vw); }

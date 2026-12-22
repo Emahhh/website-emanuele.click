@@ -21,11 +21,11 @@ from articles import ARTICLES
 # ---------------------------------------------------------------------------
 # Settings to fill in before launch
 # ---------------------------------------------------------------------------
-# TODO(app-store): replace with the real listing once Unfollowa is live, e.g.
-# "https://apps.apple.com/app/id1234567890", and set APP_STORE_ID to the number
-# (that also turns on Safari's Smart App Banner). Then run this script again.
-APP_STORE_URL = "https://apps.apple.com/app/id0000000000"  # PLACEHOLDER
+# TODO(app-store): once Unfollowa is live, set APP_STORE_ID to the number in its
+# listing URL and run this script again. That swaps every "Coming soon" label for
+# the App Store badge and turns on Safari's Smart App Banner.
 APP_STORE_ID = ""  # e.g. "1234567890"
+APP_STORE_URL = f"https://apps.apple.com/app/id{APP_STORE_ID}" if APP_STORE_ID else ""
 
 # Optional analytics. The other app minisites ship none; the home page uses PostHog.
 # Paste a full <script>…</script> snippet here to add it to every Unfollowa page.
@@ -65,9 +65,17 @@ def ld(obj) -> str:
 
 
 def badge(lazy=True, label="Download Unfollowa on the App Store") -> str:
+    if not APP_STORE_URL:
+        return '<span class="button store-soon">Coming soon to the App Store</span>'
     lz = ' loading="lazy"' if lazy else ""
     return (f'<a class="store-badge" href="{APP_STORE_URL}"><img src="{BADGE}" alt="{esc(label)}" '
             f'width="144" height="48"{lz}></a>')
+
+
+def nav_cta() -> str:
+    if not APP_STORE_URL:
+        return '<span class="button small">Coming soon</span>'
+    return f'<a class="button small" href="{APP_STORE_URL}">Get the app</a>'
 
 
 def pic(base: str, alt: str, sizes: str, cls: str = "", lazy: bool = True, high: bool = False) -> str:
@@ -138,7 +146,7 @@ def header(landing=False) -> str:
 <a class="skip" href="#main">Skip to content</a>
 <nav class="wrap" aria-label="Main">
 <a class="brand" href="/unfollowa/"><img src="/unfollowa/assets/icon-64.png" width="28" height="28" alt="">Unfollowa</a>
-<div class="nav-links">{links}<a class="button small" href="{APP_STORE_URL}">Get the app</a></div>
+<div class="nav-links">{links}{nav_cta()}</div>
 </nav>
 </header>
 """
@@ -213,8 +221,7 @@ APP_SCHEMA = {
     "applicationCategory": "UtilitiesApplication",
     "applicationSubCategory": "Instagram follower checker",
     "url": f"{SITE}{BASE}",
-    "downloadUrl": APP_STORE_URL,
-    "installUrl": APP_STORE_URL,
+    **({"downloadUrl": APP_STORE_URL, "installUrl": APP_STORE_URL} if APP_STORE_URL else {}),
     "description": "See who doesn’t follow you back and who unfollowed you on Instagram, without giving your password. Unfollowa reads Instagram’s official data export on your iPhone.",
     "image": f"{SITE}{BASE}assets/icon-180.png",
     "screenshot": [f"{SITE}{BASE}assets/store/{n}-720.webp" for n in

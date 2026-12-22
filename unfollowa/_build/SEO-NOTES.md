@@ -10,7 +10,9 @@ python3 unfollowa/_build/build.py
 
 The script writes every page in `/unfollowa/` and replaces the `/unfollowa/` entries in the root `sitemap.xml`. Edit the content in `build.py` (landing, support, privacy) and `articles.py` (guides). Don't hand-edit the generated HTML: the next build overwrites it.
 
-**Before launch:** set `APP_STORE_URL` and `APP_STORE_ID` at the top of `build.py`, then rebuild. The ID also turns on Safari's Smart App Banner. `ANALYTICS_SNIPPET` is empty, like the other app minisites. The home page uses PostHog; paste a snippet there to track these pages too.
+**Before launch:** set `APP_STORE_ID` at the top of `build.py`, then rebuild. The ID also turns on Safari's Smart App Banner. `ANALYTICS_SNIPPET` is empty, like the other app minisites. The home page uses PostHog; paste a snippet there to track these pages too.
+
+Don't mention paid versions or prices on the site; the App Store page covers that. The landing art comes from `images.mjs`.
 
 ## How the topics were chosen (December 2026)
 
@@ -26,7 +28,7 @@ The gap: nobody explains the safe method (the official export) clearly, step by 
 | Guide | Target queries | Why it's worth it |
 |---|---|---|
 | how-to-see-who-unfollowed-you-on-instagram | how to see who unfollowed you on instagram, who unfollowed me on instagram | The head term and the main intent. Pillar page that the other guides link into. |
-| who-doesnt-follow-you-back-on-instagram | who doesn't follow me back on instagram, not following back | High-intent, and the free tier answers it directly. |
+| who-doesnt-follow-you-back-on-instagram | who doesn't follow me back on instagram, not following back | High-intent, and the app answers it directly. |
 | instagram-unfollower-tracker-without-login | unfollower tracker without login, no login unfollowers app | Matches the main differentiator. It also teaches people to spot fake "no login" claims. |
 | download-instagram-followers-data | download instagram followers list, export instagram followers, instagram data download json | A required step for every export-based tool. People outside the app's audience search for it too. |
 | are-unfollow-apps-safe | are unfollow apps safe, can unfollow apps get you banned | A trust and fear query. It ends with a checklist that only export-based apps pass. |

@@ -115,7 +115,7 @@ ARTICLES = [
 {CTA}
 <h2 id="iphone">The quick way on iPhone</h2>
 <figure>
-<picture><source type="image/avif" srcset="/unfollowa/assets/screens/09-not-following-back-360.avif 360w, /unfollowa/assets/screens/09-not-following-back-720.avif 720w" sizes="230px"><img src="/unfollowa/assets/screens/09-not-following-back-360.webp" srcset="/unfollowa/assets/screens/09-not-following-back-360.webp 360w, /unfollowa/assets/screens/09-not-following-back-720.webp 720w" sizes="230px" width="360" height="782" alt="Unfollowa’s Not following back list: 10 accounts, each with the date you followed them." loading="lazy" decoding="async"></picture>
+<picture><source type="image/avif" srcset="/unfollowa/assets/store/03-not-following-back-360.avif 360w, /unfollowa/assets/store/03-not-following-back-720.avif 720w" sizes="230px"><img src="/unfollowa/assets/store/03-not-following-back-360.webp" srcset="/unfollowa/assets/store/03-not-following-back-360.webp 360w, /unfollowa/assets/store/03-not-following-back-720.webp 720w" sizes="230px" width="360" height="782" alt="Who doesn’t follow back? Unfollowa’s list of profiles, with 27 not following back." class="flat" loading="lazy" decoding="async"></picture>
 <figcaption><strong>Not following back</strong>Every account you follow that doesn’t follow you, with the date you followed it.</figcaption>
 </figure>
 <ol>
@@ -124,7 +124,7 @@ ARTICLES = [
 <li>Open Unfollowa and choose the ZIP (or share it to Unfollowa from Files).</li>
 <li>Open <strong>Not following back</strong>.</li>
 </ol>
-<p>The free version shows a preview of the list. Unfollowa Pro or a one-time unlock shows all of it. Tap any profile to open it in Instagram, where you can unfollow if you want to. Unfollowa never unfollows anyone for you, which keeps your account clear of automated actions.</p>
+<p>Tap any profile to open it in Instagram, where you can unfollow if you want to. Unfollowa never unfollows anyone for you, which keeps your account clear of automated actions.</p>
 
 <h2 id="before-you-unfollow">Before you unfollow everyone on the list</h2>
 <ul>
@@ -178,7 +178,7 @@ ARTICLES = [
 </figure>
 <ul>
 <li><strong>No Instagram login, ever.</strong> There’s no sign-in screen and no username field.</li>
-<li><strong>Read on your iPhone.</strong> The ZIP is opened on your phone and only the follower lists are kept. There’s no Unfollowa server.</li>
+<li><strong>Read on your iPhone.</strong> The ZIP is opened on your phone and only lists of accounts are kept: followers, following and, if your export has them, lists such as close friends and blocked accounts. There’s no Unfollowa server.</li>
 <li><strong>Your own iCloud.</strong> Imports sync through your private iCloud if you want them on other devices. You can turn that off.</li>
 <li><strong>No automation.</strong> Unfollowa doesn’t follow, unfollow or like anything. To act on a profile, it opens it in Instagram for you.</li>
 </ul>
@@ -281,7 +281,7 @@ ARTICLES = [
 </ul>
 
 <h2 id="unfollowa">Where Unfollowa stands</h2>
-<p>Unfollowa is export-based. It never asks for your login and never signs in to Instagram. It reads the ZIP Instagram gives you on your iPhone, there’s no Unfollowa server, it doesn’t automate anything, and it shows a free preview before asking you to pay. The trade-off is that it’s not real-time: you import a new export when you want to check. The full details are in the <a href="/unfollowa/privacy/">privacy policy</a>.</p>
+<p>Unfollowa is export-based. It never asks for your login and never signs in to Instagram. It reads the ZIP Instagram gives you on your iPhone, there’s no Unfollowa server, and it doesn’t automate anything. The trade-off is that it’s not real-time: you import a new export when you want to check. The full details are in the <a href="/unfollowa/privacy/">privacy policy</a>.</p>
 
 <h2 id="already">If you’ve already used a login-based app</h2>
 <p>Change your Instagram password, log out of sessions you don’t recognise and remove the app’s access. Step by step: <a href="/unfollowa/blog/gave-instagram-password-to-an-app/">I gave my Instagram password to an app: what now?</a></p>
@@ -579,9 +579,9 @@ ARTICLES = [
 <p>Same idea, on your phone. The better ones read the file on the device, keep each import, and compare them for you over time. This is the kind <a href="/unfollowa/">Unfollowa</a> is.</p>
 {CTA}
 <h2 id="unfollowa">Unfollowa, honestly</h2>
-<p><strong>Good at:</strong> no Instagram login ever; reads the export on your iPhone with no Unfollowa server; keeps every import with searchable history; compares imports to show who unfollowed you; syncs through your own iCloud; reminds you when your file is ready and when to check again; free preview before you pay.</p>
+<p><strong>Good at:</strong> no Instagram login ever; reads the export on your iPhone with no Unfollowa server; keeps every import with searchable history; compares imports to show who unfollowed you; syncs through your own iCloud; reminds you when your file is ready and when to check again.</p>
 <p><strong>Not for you if:</strong> you want instant alerts the moment someone unfollows (no export-based tool can do that); you don’t have an iPhone; or you want an app that unfollows people for you (Unfollowa deliberately doesn’t automate anything).</p>
-<p><strong>Cost:</strong> free preview; Unfollowa Pro is $29.99 a year for full lists, unfollowers on every import and history; or $5.99 once to unlock a single list.</p>
+<p><strong>Cost:</strong> it isn’t out yet. The App Store page will show the details.</p>
 
 <h2 id="choose">How to choose</h2>
 <ul>
@@ -592,7 +592,7 @@ ARTICLES = [
 """,
         "faq": [
             ("What is the safest Instagram unfollower app?", "The safest kind never asks for your Instagram login and doesn’t run in your logged-in session. Export-based apps that read the file on your device are the lowest-risk option."),
-            ("Is there a free unfollower app?", "Many have free tiers. Unfollowa’s free version shows a preview of who doesn’t follow you back; full lists need Pro or a one-time unlock. You can also compare exports by hand for free."),
+            ("Is there a free unfollower app?", "Many have free tiers. You can also compare two exports by hand for free."),
             ("Can any app show unfollowers in real time without a login?", "No. Real-time alerts need constant access to your account. Export-based apps are as fresh as your latest export."),
         ],
         "related": ["are-unfollow-apps-safe", "instagram-unfollower-tracker-without-login", "who-doesnt-follow-you-back-on-instagram"],
